@@ -14,7 +14,6 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root {
             --bg-main: #0F172A;
@@ -496,9 +495,6 @@
                         <div class="settings-group">
                             <button class="settings-row settings-action-row destructive" onclick="handleResetProgress()">
                                 <span><i class="fa-solid fa-rotate-left" style="width: 20px;"></i> Lernfortschritt zurücksetzen</span>
-                            </button>
-                            <button class="settings-row settings-action-row destructive" onclick="handleDeleteAccount()">
-                                <span><i class="fa-solid fa-user-xmark" style="width: 20px;"></i> Account löschen</span>
                             </button>
                         </div>
                     </div>
@@ -1317,8 +1313,8 @@
         // Trage hier dieselbe URL/Key wie in deiner Habit-Tracker-App ein
         // (Projekt-Einstellungen -> API), dort dann zusätzlich die Tabelle
         // "vocab_progress" gemäß dem beigelegten SQL-Schema anlegen.
-        const SUPABASE_URL = "https://vchuexyohoclqzhlncin.supabase.co";
-        const SUPABASE_ANON_KEY = "sb_publishable_zHv9WXn1ygkqHZFZvvvW6Q_yjsNzJux";
+        const SUPABASE_URL = ""; // leer = rein lokal, ohne Login und Datenbank
+        const SUPABASE_ANON_KEY = "";
         const supabaseClient = (SUPABASE_URL.startsWith("http"))
             ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
             : null;
@@ -1516,6 +1512,8 @@
 
             if (!supabaseClient) {
                 // Supabase noch nicht konfiguriert -> App funktioniert wie bisher rein lokal, ohne Login
+                localStorage.removeItem(SYNC_QUEUE_KEY);
+                updateOfflineBanner();
                 showApp();
                 return;
             }

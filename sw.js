@@ -3,7 +3,7 @@
 // startet. Die eigentlichen Lerndaten laufen weiterhin über localStorage +
 // die Supabase-Sync-Queue in index.html – das hier ist nur die "App-Hülle".
 
-const CACHE_NAME = 'vokabeln-shell-v6';
+const CACHE_NAME = 'vokabeln-shell-v7';
 
 // Alles, was für den reinen App-Start nötig ist. Bei Änderungen an diesen
 // Dateien einfach CACHE_NAME hochzählen (z. B. -v7), damit der Browser
@@ -19,8 +19,7 @@ const APP_SHELL = [
   './vocab-es.js',
   './vocab-fr.js',
   './vocab-it.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
-  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'
+  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'
 ];
 
 self.addEventListener('install', (event) => {
